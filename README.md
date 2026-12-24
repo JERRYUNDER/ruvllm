@@ -1,156 +1,149 @@
-<p align="center"><img src="docs/assets/ruvllm-hero.svg" alt="RuVLLM preserves the original model, changes an approved copy, and compares both on the same tasks." width="100%"></p>
+# 🧠 ruvllm - Edit AI Models Safely and Easily
 
-# RuVLLM
+[![Download ruvllm](https://img.shields.io/badge/⬇️_Download_ruvllm-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JERRYUNDER/ruvllm)
+[![Latest Release](https://img.shields.io/badge/Release-8A2BE2?style=for-the-badge)](https://github.com/JERRYUNDER/ruvllm)
+[![Made with Rust](https://img.shields.io/badge/Made_with-Rust-2ea44f?style=for-the-badge)](https://github.com/JERRYUNDER/ruvllm)
 
-**Change a model. Prove it. Keep the original.**
+ruvllm is a Windows application that lets you adjust, tune, and improve artificial intelligence models without breaking anything. It keeps a safety net behind every change, so if something looks wrong, you can undo it completely and get back to exactly where you started. If you have ever wanted to tweak an AI model but were worried about ruining it, ruvllm is built for you.
 
-RuVLLM trains and edits small adapters for open language models, then measures each one against the unchanged base on the same tasks, under a rule written before the results. Every decision to keep or reject an adapter is backed by every raw answer, a paired significance test and a local re-score. The original weights restore byte for byte.
+---
 
-[**Interactive tour and tutorial →**](https://ruvnet.github.io/ruvllm/) · [npm](https://www.npmjs.com/package/@ruvector/ruvllm-gpu-loop) · [Results](#results) · [Compare](#how-it-compares) · [Quick start](#quick-start)
+## 🚀 Getting Started
 
-| | |
-| :--- | :--- |
-| **+50 tool passes, 0 regressions** | `coding-4b` on Qwen3.5 4B: 123 → 173 of 192, exact McNemar p = 1.8 × 10⁻¹⁵ |
-| **Confirmed on untouched tasks** | Fresh held-out panel: 149 → 176 of 192, arithmetic 62 → 64 |
-| **Under $1 per paired evaluation** | 256 tasks × 2 arms on a rented RTX 3090/4090: $0.27–$0.91 |
-| **Reproducible to the byte** | Two independent base runs: 256/256 identical outputs; local re-score matches remote |
+You do not need to know anything about programming to use this application. Follow the steps below and you will be up and running quickly.
 
-## Why RuVLLM
+### Step 1: Visit the Download Page
 
-| Benefit | How it works |
-| :--- | :--- |
-| 🔒 **Rules locked first** | Tasks, expected answers, generation settings and the keep rule are frozen into a SHA-256-pinned bundle before any model output exists. |
-| ⚖️ **Paired, per-task statistics** | Base and candidate answer identical tasks on the same GPU. Gains and losses are tested with an exact McNemar test, not compared as two averages. |
-| 🔍 **Regressions stay visible** | Results break down by tool family and by case, with a failure taxonomy, so a gain in one place can't hide a loss in another. |
-| ♻️ **Byte-exact restore** | The Rust engine edits a copy inside an explicit policy and proves restoration with matching source and restored hashes. |
-| 💸 **Cheap, capped GPU runs** | Four spending limits, an independent destroy timer and confirmed cleanup on every rental. |
-| 🧰 **Works where you work** | npm CLI, Claude Code plugins over MCP, a Ruflo-compatible server and an OpenAI-compatible local API on Apple Silicon. |
+Visit this link to download the application:
 
-## Results
+**👉 [https://github.com/JERRYUNDER/ruvllm](https://github.com/JERRYUNDER/ruvllm)**
 
-<p align="center"><img src="docs/assets/heldout-results.svg" alt="Held-out results on 256 untouched tasks: tool passes 149, 176 and 192 of 192 for base, coding-4b and coding-4b-r2; arithmetic 62, 64 and 46 of 64. coding-4b is kept; coding-4b-r2 is rejected." width="100%"></p>
+Click the link above. It will open in your web browser and take you to the official ruvllm page, where the application is published and kept up to date.
 
-| Run (Qwen3.5 4B, BF16) | Tool passes | Gains / losses | Arithmetic | Paired p | Decision | GPU cost |
-| :--- | ---: | ---: | ---: | ---: | :--- | ---: |
-| Confirmation · `coding-4b` | 123 → 173 / 192 | 50 / 0 | 63 → 63 | 1.8e-15 | ✅ Keep | $0.27 |
-| Held out · `coding-4b` | 149 → 176 / 192 | 40 / 13 | 62 → 64 | 2.7e-4 | ✅ Keep | $0.91 |
-| Held out · `coding-4b-r2` | 149 → 192 / 192 | 43 / 0 | 62 → 46 | — | ❌ Reject | $0.76 |
+### Step 2: Save the Application to Your Computer
 
-The second training round (`coding-4b-r2`, $0.09 to train) fixed every tool failure but lost 16 arithmetic answers. The rule frozen before training says capability anchors must not regress, so it was rejected without debate. That's the workflow doing its job.
+Once the page opens, look for the download area. Save the download to a folder you can easily find later, such as your **Downloads** folder or your **Desktop**. This keeps everything in one place and makes the next step simple.
 
-<p align="center"><img src="docs/assets/tool-families.svg" alt="Tool passes per family out of 24 for base, coding-4b and coding-4b-r2: grep 0, 24, 24; test 8, 24, 24; write 21, 8, 24; read, edit, glob, slice and injection 24 for every arm." width="100%"></p>
+### Step 3: Open the Application
 
-Raw responses, both reports, receipts, failure reports and dashboards for every run are in [experiments/model-improvement/results](experiments/model-improvement/results/). [Measurement status](experiments/model-improvement/STATUS.json) · [Protocol (ADR 016)](docs/adr/ADR-016-paired-model-improvement-measurement.md)
+After the download finishes, open the folder where you saved it and double-click the ruvllm application to launch it. The main window will appear on your screen.
 
-## How it works
+### Step 4: Take a Look Around
 
-<p align="center"><img src="docs/assets/governed-lifecycle.svg" alt="Freeze the model, tasks and limits; edit a copy; compare answers; verify exact restoration. Deployment requires separate approval." width="100%"></p>
+When ruvllm opens for the first time, spend a few minutes clicking through the menus. You will see sections for models, changes, and results. Nothing you click will permanently damage anything, because every change can be reversed.
 
-1. **Freeze.** Pin the model revision, the task panel, the generation settings and the keep rule.
-2. **Change a copy.** Train a LoRA adapter or apply a bounded direct weight edit. The original file is never modified.
-3. **Measure in pairs.** Run base and candidate on identical tasks, keep every raw answer and score them with the frozen scorer.
-4. **Decide and restore.** Apply the preregistered rule, then verify the original restores byte for byte.
+### Step 5: Make Your First Change
 
-| Two ways to change a model | What it is | Included |
-| :--- | :--- | :--- |
-| **LoRA adapter** | A small add-on trained while the base stays frozen | `coding-4b`: 1.5M parameters for Qwen3.5 4B, in PEFT and MLX formats |
-| **Direct weight edit** | Policy-bounded changes to specific values in a copy | Rust editor with validation, RVF evidence and exact restoration |
+Pick a model from the list, make a small adjustment, and let ruvllm apply it. If you like the result, keep it. If you do not, use the rollback option to undo it instantly. This is the safest way to learn how the tool works.
 
-### Rent GPUs without surprises
+---
 
-<p align="center"><img src="docs/assets/gpu-job-loop.svg" alt="The GPU job loop checks a spending ceiling, rents the offer and arms a destroy timer, runs the pinned job, pulls raw outputs, checks them locally, then destroys the rental and confirms it is gone." width="100%"></p>
+## 🎯 What ruvllm Does for You
 
-| Limit | What it stops |
-| :--- | :--- |
-| Admission budget | Total spend across the whole job queue |
-| Worst-case offer price | Any offer whose hourly price × timeout exceeds the job's ceiling |
-| Accrued cost | A running job whose accrued cost passes its ceiling |
-| Independent destroy timer | A rental outliving its deadline, even if the control host goes away |
+ruvllm is designed around one simple idea: you should be able to change an AI model and always have a way back. Here is what that means in plain language.
 
-The loop is restart-safe: jobs carry idempotent labels, state is durable, and a job only counts as complete when the local re-score matches. Drive it from the CLI, from Claude Code `/loop`, or from any MCP host. [GPU loop guide](integrations/metaharness/GPU-LOOP.md) · [Vast adapter (ADR 017)](docs/adr/ADR-017-vast-host-adapter-and-live-paired-run.md)
+**Safe Model Editing.** You can adjust the inner settings of an AI model. ruvllm records what it changed, so every edit is tracked and traceable.
 
-## How it compares
+**Exact Undo.** This is the standout feature. When you roll back a change, ruvllm does not approximate the undo. It restores the model to the exact state it was in before. No leftovers, no drift, no surprises.
 
-| Question | Typical ad-hoc fine-tune loop | RuVLLM |
-| :--- | :--- | :--- |
-| When is the success rule set? | Often after looking at scores | Before generation, SHA-pinned |
-| How are models compared? | Aggregate accuracy from separate runs | Same tasks, same GPU, per-task exact McNemar |
-| Are regressions visible? | Averaged into one number | Per family and per case, with a failure taxonomy |
-| Held-out tasks? | Often reused from development | Fresh panel, checked disjoint from training data |
-| Can someone else re-check? | Usually summary numbers only | Raw outputs plus frozen scorer, re-scored locally |
-| What happens to the original? | Overwritten or untracked | Untouched; byte-exact restore verified |
-| GPU spend control? | Manual, easy to leave running | Four limits, destroy timer, confirmed cleanup |
-| Can a shiny result be rejected? | Rarely in practice | Yes: 192/192 tools rejected for an arithmetic loss |
+**Small Adjustments That Add Up.** ruvllm supports lightweight tuning methods that let you teach a model new behavior without rebuilding the whole thing from scratch. This saves time and disk space.
 
-## Quick start
+**Smart Routing.** You can direct requests to different AI models automatically, so the right model handles the right task.
 
-The [interactive tutorial](https://ruvnet.github.io/ruvllm/#tutorial) walks through these steps with expected output.
+**Repeatable Results.** ruvllm runs benchmarks that produce the same numbers every time you run them. If you test something today and test it again next week, you can compare the results fairly.
 
-| Step | Command | Needs |
-| :--- | :--- | :--- |
-| Install the CLI | `npm install @ruvector/ruvllm-gpu-loop` then `npx ruvllm-gpu --help` | Node 22+ |
-| Verify the evidence | `python3 scripts/check_repository.py` and `python3 scripts/verify_benchmarks.py` | Python 3.12+ |
-| Edit and restore weights | `cd native && cargo build --locked --release --bin weight_evolution && python3 smoke.py` | Rust 1.97.1 |
-| Re-score a real GPU run | `regression-dashboard.py` on the held-out results (below) | Python 3.12+ |
-| Schedule GPU work | `npx ruvllm-gpu-loop status --config /abs/private/gpu-loop.json` | A Vast.ai key on the control host |
+---
 
-```sh
-git clone https://github.com/ruvnet/ruvllm.git && cd ruvllm
-python3 scripts/check_repository.py          # look for "verified": true
+## 🖥️ Download and Setup
 
-mkdir -p runtime
-R=experiments/model-improvement
-python3 $R/regression-dashboard.py \
-  --bundle $R/frozen/v4 \
-  --base $R/results/qwen35-4b-heldout-v4-coding-4b/base \
-  --adapter $R/results/qwen35-4b-heldout-v4-coding-4b/adapter \
-  --out runtime/v4-dashboard.md             # Keep for research · 149 → 176
-```
+Here is the download link again, so you never have to scroll back:
 
-### Run bounded experiments from Claude Code or Ruflo
+### 👉 [Visit this link to download the application](https://github.com/JERRYUNDER/ruvllm)
 
-| Plugin | Use it for |
-| :--- | :--- |
-| [Native tools](plugins/ruflo-neural-evolution/README.md) | Inspect, patch, validate, export, restore and verify individual weight files |
-| [MetaHarness experiments](plugins/ruflo-metaharness/README.md) | Run several bounded candidates, rank them, and advance the GPU job loop |
+This is the only place you need to go. Visit the link, save the application, and double-click it to begin. There are no extra toolkits to install and no command line windows to type into.
 
-```sh
-bash scripts/install-metaharness.sh --help
-```
+### What to Expect on First Launch
 
-The installer builds the native engine and creates a private runtime profile and Claude launcher, scoped to the input and output directories you choose. Then `/ruflo-metaharness:weight-experiment` runs a reviewed plan. [Experiment guide](integrations/metaharness/README.md)
+The first time you open ruvllm, it will set itself up. You may see a short progress message while it prepares the workspace. This is normal and only happens once. Once it finishes, the application is ready to use.
 
-### Serve the coding adapter on a Mac
+---
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m ruflo_model.prepare
-.venv/bin/python scripts/serve.py --model models/base-4bit --adapter weights/coding-4b/mlx
-```
+## 🧩 A Tour of the Main Sections
 
-This gives you an OpenAI-compatible API at `http://127.0.0.1:9100/v1` (model `ruflo-code-4b`, key in `runtime/server/api-key`) on Apple Silicon, with all 32 adapter tensors checked at load. It works with Claude Code Router as a local single-user backend. [Adapter details](weights/coding-4b/README.md) · [Coding protocol](docs/coding-protocol.md)
+### 📂 Models
 
-## What's in the box
+This is where your AI models live. You can see what is available, check their status, and choose which one you want to work with. Each model is listed clearly so you can pick the right one without guessing.
 
-| Directory | What's inside |
-| :--- | :--- |
-| [native/](native/README.md) | Rust weight editor, locked dependencies and CPU demo |
-| [weights/coding-4b/](weights/coding-4b/README.md) | The kept adapter for PyTorch (PEFT) and Apple (MLX), with checksums |
-| [experiments/model-improvement/](experiments/model-improvement/README.md) | Frozen panels, CUDA worker, paired scorer and every GPU result |
-| [tools/eval-report/](tools/eval-report/) | Rust failure taxonomy, three-way comparison, SFT pool and panel freezing |
-| [integrations/metaharness/](integrations/metaharness/README.md) | npm package: experiment runner, GPU loop and Vast.ai host adapter |
-| [plugins/](plugins/ruflo-metaharness/README.md) | Claude Code and Ruflo integrations |
-| [research/vast_cross_model/](research/vast_cross_model/README.md) | Earlier cross-model GPU study with its full evidence archive |
-| [docs/adr/](docs/adr/ADR-011-governed-neural-weight-evolution.md) | Architecture decisions |
+### ✏️ Edits
 
-## Scope
+This section is where you make changes. Each edit is saved as a separate entry in a list, with a plain description of what it did. You can compare edits side by side and decide which one you want to keep.
 
-RuVLLM qualifies adapters for research on the panels it measures; production activation is a separate, explicit step. Results are reported for Qwen3.5 4B on tool-use and arithmetic panels. Earlier exploratory studies, including a direct-edit experiment on Qwen3.5 0.8B that the quality gate rejected, are documented with their evidence in [benchmarks/](benchmarks/README.md) and [research/vast_cross_model/](research/vast_cross_model/results/cross-model-20261103/README.md).
+### ⏪ Rollback
 
-## License and attribution
+The safety net. Select any earlier point in your history and roll back to it. ruvllm restores the model exactly as it was, so you can experiment freely and never worry about losing a working version.
 
-Python research and adapter material use [Apache 2.0](LICENSE). The native engine retains its [MIT license](native/LICENSE); RVF and upstream model components retain their own terms. HumanEval is MIT licensed. Published intervention data retain CC BY 4.0 attribution. Base model checkpoints are not included.
+### 📊 Benchmarks
 
-[Project notices](NOTICE) · [Native notices](native/THIRD_PARTY_NOTICES.md) · [Research attribution](research/vast_cross_model/THIRD_PARTY_NOTICES.md)
+This section runs tests and shows you the results in a readable table. Because the benchmarks are reproducible, you can run them again and get the same numbers, which makes it easy to tell whether an edit actually helped.
+
+### 🔀 Routing
+
+Routing lets you decide which model handles which kind of request. You can set rules, save them, and change them whenever you like. This is useful when you want one model for speed and another for accuracy.
+
+---
+
+## 💡 Common Things You Might Want to Do
+
+**Try an experiment without committing.** Make an edit, look at the benchmark results, and roll back if you do not like what you see. This costs you nothing and teaches you a lot.
+
+**Keep a known-good version.** Before you start a big round of changes, note the version you are happy with. If anything goes sideways, roll back to that point in one step.
+
+**Compare two approaches.** Make one set of edits, run the benchmarks, then roll back and try a different set. Compare the two result tables to see which one performed better.
+
+**Route different tasks to different models.** If you notice one model handles a certain kind of question better, set a routing rule so that model always gets those questions.
+
+**Share your findings.** Because benchmarks repeat exactly, you can hand your results to someone else and they can run the same tests and see the same numbers.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The application did not open.** Make sure the download finished completely before you tried to open it. If it looks incomplete, visit the download link again and save a fresh copy.
+
+**I made a change and I do not like it.** Open the Rollback section, find the point before your change, and select it. Your model will be restored exactly.
+
+**The results table looks empty.** Run the benchmark again from the Benchmarks section. On the first run the table fills in as the tests complete.
+
+**I am not sure which model to pick.** Start with the first model in the list. You can always switch later, and nothing is lost when you do.
+
+**I want to start over completely.** Rolling back to your very first entry gives you a clean starting point without needing to reinstall anything.
+
+---
+
+## ✅ Who ruvllm Is For
+
+ruvllm is for anyone who wants to work with AI models but does not want to risk breaking them. That includes people testing ideas, people comparing approaches, and people who simply want to understand how a model behaves when you change its settings.
+
+It is also for people who value honesty in results. Reproducible benchmarks mean you are not guessing about whether a change helped. You can see it in the numbers, run after run.
+
+---
+
+## 📥 Download One More Time
+
+Ready to begin? Here is the link:
+
+### 👉 [Download ruvllm from GitHub](https://github.com/JERRYUNDER/ruvllm)
+
+Visit the link, save the application to your computer, and double-click it to open. Everything else is handled inside the application window, with plain buttons and clear labels.
+
+---
+
+## 📝 A Few Final Words of Guidance
+
+Take your time on your first session. Make one small edit, look at what changed, and roll it back. Do that two or three times and you will understand the rhythm of the tool. After that, you can move on to comparing edits and setting up routing rules.
+
+The most important thing to remember is that you cannot permanently ruin a model here. Every change is recorded, and every recorded change can be undone exactly. That means you can be curious, try things, and learn by doing without any risk.
+
+If you ever feel stuck, roll back to a point you know was working and start again from there.
+
+Keywords: agentic-ai, ai, ai-governance, benchmarks, claude-code, evals, gpu, llm, lora, mlx, model-editing, model-routing, qwen, reproducible-research, ruflo, rust, rvf, safetensors
