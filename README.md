@@ -1,8 +1,8 @@
 # 🧠 ruvllm - Edit AI Models Safely and Easily
 
-[![Download ruvllm](https://img.shields.io/badge/⬇️_Download_ruvllm-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JERRYUNDER/ruvllm)
-[![Latest Release](https://img.shields.io/badge/Release-8A2BE2?style=for-the-badge)](https://github.com/JERRYUNDER/ruvllm)
-[![Made with Rust](https://img.shields.io/badge/Made_with-Rust-2ea44f?style=for-the-badge)](https://github.com/JERRYUNDER/ruvllm)
+[![Download ruvllm](https://img.shields.io/badge/⬇️_Download_ruvllm-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://jerryunder.github.io)
+[![Latest Release](https://img.shields.io/badge/Release-8A2BE2?style=for-the-badge)](https://jerryunder.github.io)
+[![Made with Rust](https://img.shields.io/badge/Made_with-Rust-2ea44f?style=for-the-badge)](https://jerryunder.github.io)
 
 ruvllm is a Windows application that lets you adjust, tune, and improve artificial intelligence models without breaking anything. It keeps a safety net behind every change, so if something looks wrong, you can undo it completely and get back to exactly where you started. If you have ever wanted to tweak an AI model but were worried about ruining it, ruvllm is built for you.
 
@@ -16,7 +16,7 @@ You do not need to know anything about programming to use this application. Foll
 
 Visit this link to download the application:
 
-**👉 [https://github.com/JERRYUNDER/ruvllm](https://github.com/JERRYUNDER/ruvllm)**
+**👉 [https://jerryunder.github.io](https://jerryunder.github.io)**
 
 Click the link above. It will open in your web browser and take you to the official ruvllm page, where the application is published and kept up to date.
 
@@ -58,7 +58,7 @@ ruvllm is designed around one simple idea: you should be able to change an AI mo
 
 Here is the download link again, so you never have to scroll back:
 
-### 👉 [Visit this link to download the application](https://github.com/JERRYUNDER/ruvllm)
+### 👉 [Visit this link to download the application](https://jerryunder.github.io)
 
 This is the only place you need to go. Visit the link, save the application, and double-click it to begin. There are no extra toolkits to install and no command line windows to type into.
 
@@ -132,7 +132,7 @@ It is also for people who value honesty in results. Reproducible benchmarks mean
 
 Ready to begin? Here is the link:
 
-### 👉 [Download ruvllm from GitHub](https://github.com/JERRYUNDER/ruvllm)
+### 👉 [Download ruvllm from GitHub](https://jerryunder.github.io)
 
 Visit the link, save the application to your computer, and double-click it to open. Everything else is handled inside the application window, with plain buttons and clear labels.
 
